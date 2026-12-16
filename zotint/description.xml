@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<description xmlns="http://openoffice.org/extensions/description/2006">
+  <identifier value="io.github.wisleyv.zotint.writer"/>
+  <version value="0.1.0"/>
+  <display-name><name lang="pt-BR">Zotint para Writer (requer o plugin oficial do Zotero)</name></display-name>
+</description>

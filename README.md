@@ -1,3 +1,28 @@
+# Zotint para Writer
+
+[Baixar o Zotint 0.1.0 para teste](https://github.com/Wisleyv/zotero-libreoffice-integration/releases/tag/zotint-v0.1.0)
+
+O Zotint acrescenta quatro atalhos na aba **Extensão** do LibreOffice Writer. Da esquerda para a direita, os ícones permitem inserir ou editar uma citação, inserir ou editar a bibliografia, atualizar o documento e abrir as preferências do documento. Passe o mouse sobre cada ícone para ler o rótulo em português.
+
+## Instalação no Windows
+
+1. Confirme que a barra oficial do Zotero funciona em um ODT de teste. Se estiver ausente, feche o LibreOffice e use a [instalação pelo Zotero](https://www.zotero.org/support/word_processor_plugin_installation) em Configurações → Citar. Confirme que o LibreOffice tem Java habilitado e compatível com sua arquitetura.
+2. Baixe **Zotint-Writer-0.1.0.oxt** nos arquivos da versão. O pacote antigo da pasta install pertence à integração de 2020 e pode substituir o plugin oficial.
+3. No Writer, abra o gerenciador de extensões com **Ctrl+Alt+E**, clique em **Adicionar**, selecione o OXT e instale para o usuário atual. Salve os documentos e reinicie o LibreOffice.
+4. Na interface em abas, escolha **Extensão**. Com o Zotero aberto, teste a inserção de uma citação e da bibliografia em uma cópia do documento. Na interface clássica continua disponível a barra oficial.
+
+Para reverter, remova apenas **Zotint para Writer** pelo gerenciador e reinicie. O plugin oficial permanece instalado. O Zotint não contém Java, macros ou um serviço próprio. Os botões dependem do serviço do Zotero.
+
+## Verificação e manutenção
+
+Em PowerShell, na raiz deste repositório, execute `.\scripts\package.ps1` para validar os XML e gerar o OXT em `dist`. O pacote inclui somente os três arquivos de `zotint/`. A versão vem de `description.xml`. Para conferir o download, execute `Get-FileHash -Algorithm SHA256 "$HOME\Downloads\Zotint-Writer-0.1.0.oxt"` e compare com o SHA-256 da versão publicada.
+
+Teste em Windows 11, Writer 26.8.3.1, Zotero 10.0.3 e plugin 9.0.2 com Java 11 x64. A aba e a barra oficial produziram texto, dados de citação e estilos de parágrafo equivalentes em duas cópias de um ODT sintético de 49 páginas com 153 citações múltiplas, nota, tabela e bibliografia antes do apêndice. As citações repetem duas obras. Esse teste não mede o desempenho com 153 obras diferentes. A cobertura de revisões pendentes é limitada.
+
+O registro de comandos na NotebookBar deriva do [trabalho de Julakali e Rosmaninho](https://github.com/Rosmaninho/zotero-libreoffice-integration/commit/fb17c3fe). Os arquivos históricos abaixo descrevem a implementação anterior e ficam fora do pacote Zotint.
+
+---
+
 # Zotero LibreOffice Integration with Tabbed UI support
 
 Zotero LibreOffice Integration comprises extensions for LibreOffice/OpenOffice.org/NeoOffice and Zotero that communicate using local web servers. This fork supports the Tabbed UI from LibreOffice.
